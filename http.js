@@ -1,0 +1,39 @@
+const http = require('http');
+const path = require('path');
+
+const PORT = process.env.PORT || 5555;
+
+const server = http.createServer();
+server.on('request', (request, response) => {
+  const url = new URL(request.url, `http://${request.headers.host}`);
+
+  if (url.pathname !== '/midoib2020_mail_ru') {
+    response.writeHead(404);
+    response.end('Change mail in the url adress');
+    return;
+  }
+
+  response.writeHead(200, {
+    'content-type': 'text/plain',
+  });
+
+  const x = +url.searchParams.get('x');
+  const y = +url.searchParams.get('y');
+
+  function isIntager(num) {
+    return Number.isInteger(num) && num > 0;
+  }
+
+  if (!isIntager(x) || !isIntager(y)) {
+    response.end('NaN');
+    return;
+  } else {
+    let i = 1;
+    while (i % x !== 0 || i % y !== 0) {
+      i++;
+    }
+    response.end(String(i));
+  }
+});
+
+server.listen(PORT, () => console.log(`server startanul, port: ${PORT}`));
