@@ -7,7 +7,7 @@ const server = http.createServer();
 server.on('request', (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host}`);
 
-  if (url.pathname !== '/midoib2020_mail_ru') {
+  if (url.pathname !== '/app/midoib2020_mail_ru') {
     response.writeHead(404);
     response.end('NaN');
     return;
