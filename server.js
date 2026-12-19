@@ -17,8 +17,8 @@ server.on('request', (request, response) => {
     'content-type': 'text/plain',
   });
 
-  const x = +url.searchParams.get('x');
-  const y = +url.searchParams.get('y');
+  const x = Number(url.searchParams.get('x'));
+  const y = Number(url.searchParams.get('y'));
 
   function isIntager(num) {
     return Number.isInteger(num) && num > 0;
@@ -28,11 +28,6 @@ server.on('request', (request, response) => {
     response.end('NaN');
     return;
   } else {
-    // let i = 1;
-    // while (i % x !== 0 || i % y !== 0) {
-    //   i++;
-    // }
-    // response.end(String(i));
     const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
     const lcm = (a, b) => (a * b) / gcd(a, b);
     response.end(String(lcm(x, y)));
