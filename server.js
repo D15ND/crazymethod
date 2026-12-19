@@ -36,4 +36,6 @@ server.on('request', (request, response) => {
   }
 });
 
-server.listen(PORT, () => console.log(`server startanul, port: ${PORT}`));
+server.listen(PORT, '0.0.0.0', () =>
+  console.log(`server startanul, port: ${PORT}`),
+);
