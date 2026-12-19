@@ -9,7 +9,7 @@ server.on('request', (request, response) => {
 
   if (url.pathname !== '/midoib2020_mail_ru') {
     response.writeHead(404);
-    response.end('Change mail in the url adress');
+    response.end('NaN');
     return;
   }
 
