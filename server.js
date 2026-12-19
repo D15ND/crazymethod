@@ -1,5 +1,5 @@
 const http = require('http');
-const path = require('path');
+// const path = require('path');
 
 const PORT = process.env.PORT || 5555;
 
@@ -9,13 +9,13 @@ server.on('request', (request, response) => {
 
   if (url.pathname !== '/midoib2020_mail_ru') {
     // response.writeHead(404);
-    response.end('NaN');
-    return;
+    return response.end('NaN');
+    // return;
   }
 
-  response.writeHead(200, {
-    'content-type': 'text/plain',
-  });
+  // response.writeHead(200, {
+  //   'content-type': 'text/plain',
+  // });
 
   const x = Number(url.searchParams.get('x'));
   const y = Number(url.searchParams.get('y'));
