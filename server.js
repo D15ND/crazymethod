@@ -20,16 +20,10 @@ server.on('request', (request, response) => {
   x = BigInt(x);
   y = BigInt(y);
 
-  let i = x;
-  while (i % y !== 0n) {
-    i += x;
-  }
-  return response.end(String(i));
+  const gcd = (a, b) => (b === 0n ? a : gcd(b, a % b));
+  const lcm = (a, b) => (a * b) / gcd(a, b);
 
-  // const gcd = (a, b) => (b === 0n ? a : gcd(b, a % b));
-  // const lcm = (a, b) => (a * b) / gcd(a, b);
-
-  // return response.end(String(lcm(x, y)));
+  return response.end(String(lcm(x, y)));
 });
 
 server.listen(PORT, '0.0.0.0', () =>
