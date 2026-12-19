@@ -38,7 +38,6 @@
 //   console.log(`server startanul, port: ${PORT}`),
 // );
 
-
 // проверка бота дискорда на тестирование
 const http = require('http');
 
@@ -47,7 +46,7 @@ const PATH_SUFFIX = '/midoib2020_mail_ru';
 
 const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
 const lcm = (a, b) => (a / gcd(a, b)) * b;
-const isNatural = (s) => /^[1-9]\d*$/.test(s);
+const isNatural = s => /^[1-9]\d*$/.test(s);
 
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, `http://${request.headers.host}`);
@@ -73,5 +72,5 @@ const server = http.createServer((request, response) => {
 });
 
 server.listen(PORT, '0.0.0.0', () =>
-  console.log(`server started, port: ${PORT}`),
+  console.log(`server startanul, port: ${PORT}`),
 );
