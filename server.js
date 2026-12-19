@@ -7,8 +7,8 @@ const server = http.createServer();
 server.on('request', (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host}`);
 
-  if (url.pathname !== '/app/midoib2020_mail_ru') {
-    response.writeHead(404);
+  if (url.pathname !== '/midoib2020_mail_ru') {
+    // response.writeHead(404);
     response.end('NaN');
     return;
   }
@@ -25,12 +25,12 @@ server.on('request', (request, response) => {
   }
 
   if (!isIntager(x) || !isIntager(y)) {
-    response.end('NaN');
-    return;
+    return response.end('NaN');
+    // return;
   } else {
     const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
     const lcm = (a, b) => (a * b) / gcd(a, b);
-    response.end(String(lcm(x, y)));
+    return response.end(String(lcm(x, y)));
   }
 });
 
