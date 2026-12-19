@@ -14,7 +14,8 @@ server.on('request', (request, response) => {
   }
 
   response.writeHead(200, {
-    'content-type': 'text/plain',
+    // 'content-type': 'text/plain',
+    'content-type': 'application/json',
   });
 
   const x = +url.searchParams.get('x');
